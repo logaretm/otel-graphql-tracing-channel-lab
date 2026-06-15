@@ -1,0 +1,26 @@
+{
+  "name": "otel-graphql-tracing-channel-lab",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stress tests for OpenTelemetry context attach/detach with GraphQL diagnostics_channel TracingChannel support.",
+  "scripts": {
+    "bootstrap": "npm run setup:otel && npm install",
+    "setup:otel": "node scripts/setup-otel-pr.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:graphql": "node --experimental-strip-types --test tests/graphql-tracing-channel.test.mjs",
+    "test:graphql:minimal": "node --experimental-strip-types --test tests/graphql-overlap-minimal.test.mjs",
+    "test:node-result": "node --experimental-strip-types --test tests/node-result-presence.test.mjs",
+    "test:raw": "node --experimental-strip-types --test tests/node-tracing-channel-lifecycle.test.mjs",
+    "test:awad": "node --experimental-strip-types --test --test-name-pattern='logaretm/otel-tracing-channel' tests/node-tracing-channel-lifecycle.test.mjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "file:vendor/opentelemetry-js/api",
+    "@opentelemetry/context-async-hooks": "file:vendor/opentelemetry-js/packages/opentelemetry-context-async-hooks",
+    "graphql": "17.0.0-rc.0",
+    "otel-tracing-channel": "file:../otel-tracing-channel"
+  },
+  "engines": {
+    "node": ">=24.10.0"
+  }
+}
